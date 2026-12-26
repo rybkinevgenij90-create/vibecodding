@@ -1,0 +1,8 @@
+﻿{
+  "providers": { "ollama": { "settings": { "baseURL": "http://127.0.0.1:11434/v1" },
+    "models": { "qwen3:4b": { "limit": { "context": 16384, "output": 4096 } } } } },
+  "model": "ollama/qwen3:4b",
+  "mcp": { "servers": { "blender": {
+    "type": "local", "command": ["C:/Users/rybki/AppData/Local/Microsoft/WinGet/Packages/astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe/uvx.exe", "mcp-for-blender"], "protocol": "legacy" } } }
+}
+

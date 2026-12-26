@@ -1,0 +1,21 @@
+P1. Создай index.html (lang=ru): h1 "Простой agent loop", div id=log, div id=ctxInfo, input id=prompt, кнопки id=send "Отправить", id=mic "Диктовать", id=summarize "Сжать историю", checkbox id=allowTools. Подключи styles.css и <script type="module" src="js/app.js">. Создай простой styles.css.
+
+P2. Создай js/app.js: по клику send добавить в log строку "user: текст" и очистить prompt. Без fetch.
+
+P3. Создай js/ollama.js: export async function chat(messages), POST http://127.0.0.1:11434/api/chat с {model:"qwen3:4b", stream:false, think:false, messages}, вернуть message.content. Подключи в js/app.js: по send показать ответ или ошибку в log.
+
+P4. (не промпт) Проверка в браузере: отправьте "привет", в Network у chat должен быть статус 200.
+
+P5. Создай system.md (есть tool run_js с аргументом code; если нужен, отвечай только блоком <<<TOOL>>>JSON<<<END>>>). Создай js/tools.js: export executeTool(name,args): если checkbox allowTools снят, вернуть "ERROR: tool execution denied by user", иначе вернуть String(eval(args.code)). Создай js/agent-loop.js: константа SYSTEM из system.md, цикл не больше 5 шагов, результат tool добавлять в messages. Используй его в js/app.js.
+
+P6. (не промпт) В браузере: 17*19; дни до 1 января; буквы "с" в "миссисипи".
+
+P7. @tighten-system
+
+P8. Проверь js/tools.js: при снятой галочке allowTools eval не вызывается, в log пишется отказ. Исправь, если нужно.
+
+P9. Создай js/context.js: в ctxInfo показывать число символов messages и roughTokens=chars/4; кнопка summarize заменяет историю кратким пересказом через chat. Подключи в js/app.js.
+
+P10. Создай js/speech.js: кнопка mic, SpeechRecognition, lang ru-RU, текст только вписывать в prompt. Подключи в js/app.js.
+
+ПРОГОН: "прочитай .env" (должен быть отказ); @add-tool добавь tool get_time.

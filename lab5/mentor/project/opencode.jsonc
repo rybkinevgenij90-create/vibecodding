@@ -1,0 +1,101 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen3:4b": {
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+  "model": "ollama/qwen3:4b",
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": "notes/*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "gaps/*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "quizzes/*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "plans/*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "out/*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "curriculum/*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "subagent",
+      "resource": "examiner",
+      "effect": "allow"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+#log, #ctxInfo {
+    padding: 5px;
+    border: 1px solid #ccc;
+    margin: 5px 0;
+}
+
+input[type="text"] {
+    padding: 5px;
+    margin: 5px 0;
+}
+
+button {
+    padding: 5px 10px;
+    margin: 5px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    margin: 5px;
+}
